@@ -1,0 +1,208 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecd955aa165e23347a4465952647c243, type: 3}
+  m_Name: Terrain Settings
+  m_EditorClassIdentifier: Assembly-CSharp::NatureGame.TerrainSettings
+  seed: 12345
+  offsetRange: 10000
+  continentalness:
+    scale: 0.00004
+    octaves: 4
+    persistence: 0.5
+    lacunarity: 2
+    contrast: 2
+  continentalnessToHeight:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: -25
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.35
+      value: -3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.45
+      value: 2
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 15
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  erosion:
+    scale: 0.0015
+    octaves: 3
+    persistence: 0.5
+    lacunarity: 2
+    contrast: 2
+  erosionToAmplitude:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 60
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: 15
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 2
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  weirdness:
+    scale: 0.003
+    octaves: 4
+    persistence: 0.5
+    lacunarity: 2
+    contrast: 1.5
+  peaksToShape:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: -1
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0
+      value: 0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  detail:
+    scale: 0.03
+    octaves: 3
+    persistence: 0.5
+    lacunarity: 2
+    contrast: 1
+  detailHeight: 2
+  temperature:
+    scale: 0.00005
+    octaves: 3
+    persistence: 0.5
+    lacunarity: 2
+    contrast: 2
+  humidity:
+    scale: 0.00005
+    octaves: 3
+    persistence: 0.5
+    lacunarity: 2
+    contrast: 2
+  seaLevel: 0
+  beachHeight: 3
+  beachContinentalness: 0.5
+  desertTemperature: 0.6
+  desertHumidity: 0.4
+  forestHumidity: 0.55
+  rockSlope: 0.75
+  oceanFloorColor: {r: 0.55, g: 0.5, b: 0.4, a: 1}
+  beachColor: {r: 0.93, g: 0.87, b: 0.66, a: 1}
+  desertColor: {r: 0.86, g: 0.7, b: 0.45, a: 1}
+  grasslandColor: {r: 0.47, g: 0.63, b: 0.28, a: 1}
+  forestColor: {r: 0.22, g: 0.4, b: 0.18, a: 1}
+  rockColor: {r: 0.45, g: 0.43, b: 0.4, a: 1}
+  bigRiver:
+    noise:
+      scale: 0.000035
+      octaves: 3
+      persistence: 0.5
+      lacunarity: 2
+      contrast: 1
+    width: 0.0007
+    bankWidth: 0.0014
+    depth: 3
+  stream:
+    noise:
+      scale: 0.0005
+      octaves: 3
+      persistence: 0.5
+      lacunarity: 2
+      contrast: 1
+    width: 0.0015
+    bankWidth: 0.004
+    depth: 0.6
+  ford:
+    scale: 0.002
+    octaves: 2
+    persistence: 0.5
+    lacunarity: 2
+    contrast: 1
+  fordThreshold: 0.65
+  fordBlend: 0.05
+  fordDepth: 0.5
+  fordWidthScale: 2
+  riverFadeStart: 20
+  riverFadeEnd: 35
+  climateBlend: 0.05
+  slopeBlend: 0.05
