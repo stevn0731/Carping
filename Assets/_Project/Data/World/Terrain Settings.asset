@@ -33,7 +33,7 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.35
+      time: 0.2
       value: -3
       inSlope: 0
       outSlope: 0
@@ -42,7 +42,7 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.45
+      time: 0.3
       value: 2
       inSlope: 0
       outSlope: 0
@@ -161,9 +161,12 @@ MonoBehaviour:
     contrast: 2
   seaLevel: 0
   beachHeight: 3
-  beachContinentalness: 0.5
+  beachContinentalness: 0.35
   desertTemperature: 0.6
   desertHumidity: 0.4
+  coastHumidity: 0.35
+  coastHumidityRange: 0.2
+  desertRiverMargin: 0.08
   forestHumidity: 0.55
   rockSlope: 0.75
   oceanFloorColor: {r: 0.55, g: 0.5, b: 0.4, a: 1}

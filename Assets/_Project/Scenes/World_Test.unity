@@ -474,6 +474,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NatureGame.TownDebugView
   towns: {fileID: 11400000, guid: 38cee6b04fa868546acf5c9f0b7f39ee, type: 2}
+  roads: {fileID: 11400000, guid: 3a1ef6a3090d7b845a9048fcd37b3f43, type: 2}
   viewer: {fileID: 1196919377}
   radius: 150000
   refreshDistance: 5000
@@ -1912,6 +1913,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1693697916}
   - component: {fileID: 1693697915}
+  - component: {fileID: 1693697917}
   m_Layer: 0
   m_Name: World
   m_TagString: Untagged
@@ -1957,6 +1959,24 @@ Transform:
   - {fileID: 870549027}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1693697917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1693697914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fe4a21d12a70634dae8e190263b52dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NatureGame.SpawnOnTerrain
+  towns: {fileID: 11400000, guid: 38cee6b04fa868546acf5c9f0b7f39ee, type: 2}
+  targets:
+  - {fileID: 1196919377}
+  - {fileID: 1620093975}
+  heightOffset: 1
+  startOffset: {x: 0, y: 0, z: -10}
 --- !u!1 &1723579522
 GameObject:
   m_ObjectHideFlags: 0

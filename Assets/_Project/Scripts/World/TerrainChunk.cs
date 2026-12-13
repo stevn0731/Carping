@@ -13,14 +13,14 @@ namespace NatureGame
 
         [Header("Terrain")]
         [SerializeField] TerrainSettings settings;
-        [SerializeField] TownSettings towns;
+        [SerializeField] RoadSettings roads;
 
         Mesh mesh;
 
-        public void Build(TerrainSettings settings, TownSettings towns, float size, int resolution, Vector2Int coord, bool useSaves)
+        public void Build(TerrainSettings settings, RoadSettings roads, float size, int resolution, Vector2Int coord, bool useSaves)
         {
             this.settings = settings;
-            this.towns = towns;
+            this.roads = roads;
             this.size = size;
             this.resolution = resolution;
 
@@ -59,8 +59,8 @@ namespace NatureGame
                 {
                     float worldX = origin.x + (x - 1) * cellSize;
                     float worldZ = origin.z + (z - 1) * cellSize;
-                    heights[z * borderedSide + x] = towns != null
-                        ? towns.GetGroundHeight(worldX, worldZ)
+                    heights[z * borderedSide + x] = roads != null
+                        ? roads.GetGroundHeight(worldX, worldZ)
                         : settings.GetHeight(worldX, worldZ);
                 }
             }
@@ -75,7 +75,10 @@ namespace NatureGame
                     Vector3 normal = NormalAt(heights, borderedSide, x + 1, z + 1, cellSize);
                     float worldX = origin.x + x * cellSize;
                     float worldZ = origin.z + z * cellSize;
-                    colors[z * vertsPerSide + x] = settings.GetGroundColor(worldX, worldZ, height, normal);
+                    Color color = settings.GetGroundColor(worldX, worldZ, height, normal);
+                    if (roads != null)
+                        color = Color.Lerp(color, roads.RoadColor, roads.GetRoadAmount(worldX, worldZ));
+                    colors[z * vertsPerSide + x] = color;
                 }
             }
 

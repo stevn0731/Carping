@@ -6,18 +6,20 @@ namespace NatureGame
     public class TownDebugView : MonoBehaviour
     {
         [SerializeField] TownSettings towns;
+        [SerializeField] RoadSettings roads;
         [SerializeField] Transform viewer;
         [Tooltip("Show towns within this distance (m)")]
         [SerializeField] float radius = 150000f;
         [Tooltip("Recalculate after moving this far (m)")]
         [SerializeField] float refreshDistance = 5000f;
+        [Tooltip("Draw road shapes for towns within this distance (m). Farther roads are straight lines")]
+        [SerializeField] float pathDrawRadius = 60000f;
 
         readonly List<Town> nearby = new();
         Vector2 lastCenter = new Vector2(float.MaxValue, float.MaxValue);
 
         void Start()
         {
-            towns.ClearCache();
             Refresh();
         }
 
@@ -48,7 +50,7 @@ namespace NatureGame
             foreach (Town t in nearby)
             {
                 Vector2 dir = t.position - lastCenter;
-                Debug.Log($"{t.size} ({t.biome})  {dir.magnitude / 1000f:F1} km  {Compass(dir)}");
+                Debug.Log($"{t.size} ({t.biome})  {dir.magnitude / 1000f:F1} km  {Compass(dir)}  roads: {roads.GetLinks(t).Count}");
             }
         }
 
@@ -89,15 +91,31 @@ namespace NatureGame
                 style);
         }
 
+        static Vector3 ToScene(Vector2 p) => new Vector3(p.x, 300f, p.y) - FloatingOrigin.Offset;
+
         void OnDrawGizmos()
         {
             foreach (Town t in nearby)
             {
-                Vector3 p = new Vector3(t.position.x, 0f, t.position.y) - FloatingOrigin.Offset;
+                Vector3 p = ToScene(t.position);
                 float r = RadiusOf(t.size);
                 Gizmos.color = ColorOf(t.size);
                 Gizmos.DrawWireSphere(p, r);
                 Gizmos.DrawLine(p, p + Vector3.up * r * 3f);
+                Gizmos.color = Color.white;
+                bool drawShape = Vector2.Distance(lastCenter, t.position) < pathDrawRadius;
+                foreach (Town other in roads.GetLinks(t))
+                {
+                    if (!drawShape)
+                    {
+                        Gizmos.DrawLine(ToScene(t.position), ToScene(other.position));
+                        continue;
+                    }
+
+                    List<Vector2> path = roads.GetRoadPath(t, other);
+                    for (int i = 0; i < path.Count - 1; i++)
+                        Gizmos.DrawLine(ToScene(path[i]), ToScene(path[i + 1]));
+                }
             }
         }
 

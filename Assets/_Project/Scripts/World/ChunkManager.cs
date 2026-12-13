@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace NatureGame
 {
+    [DefaultExecutionOrder(-100)]
     public class ChunkManager : MonoBehaviour
     {
         [Header("References")]
@@ -23,6 +24,7 @@ namespace NatureGame
         [Tooltip("Chunks to build immediately on start (so the car doesn't fall)")]
         [SerializeField] int initialBuildCount = 9;
         [SerializeField] TownSettings towns;
+        [SerializeField] RoadSettings roads;
         
         [Header("Saving")]
         [Tooltip("Save generated chunks and load them next time. Turn off while tuning the terrain")]
@@ -34,9 +36,15 @@ namespace NatureGame
 
         private Vector2Int currentCenter;
 
+        void Awake()
+        {
+            // Runs before every other script (see DefaultExecutionOrder), so nothing uses old cached towns or roads
+            towns.ClearCache();
+            roads.ClearCache();
+        }
+
         void Start()
         {
-            towns.ClearCache();
             currentCenter = WorldToChunk(viewer.position + FloatingOrigin.Offset);
             RefreshChunks(currentCenter);
             BuildPending(initialBuildCount);
@@ -120,7 +128,7 @@ namespace NatureGame
             
             var chunk = go.AddComponent<TerrainChunk>();
             go.GetComponent<MeshRenderer>().sharedMaterial = terrainMaterial;
-            chunk.Build(settings, towns, chunkSize, resolution, coord, saveChunks);
+            chunk.Build(settings, roads, chunkSize, resolution, coord, saveChunks);
             
             chunks.Add(coord,chunk);
         }

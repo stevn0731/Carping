@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0012c439fff2fb742ab968836ca91ab6, type: 3}
+  m_Name: RoadSettings
+  m_EditorClassIdentifier: Assembly-CSharp::NatureGame.RoadSettings
+  towns: {fileID: 11400000, guid: 38cee6b04fa868546acf5c9f0b7f39ee, type: 2}
+  terrain: {fileID: 11400000, guid: 35a099b2d9c2d4849bb478ec92b49a3e, type: 2}
+  maxLinkLength: 90000
+  pathCellSize: 250
+  corridor: 1.5
+  gradeCost: 600
+  waterCost: 30
+  maxSearchCells: 300000
+  simplifyStep: 2
+  smoothPasses: 2
+  halfWidth: 4
+  shoulder: 12
+  heightSmoothing: 6
+  minHeightAboveSea: 0.5
+  maxCut: 3
+  maxFill: 2
+  roadColor: {r: 0.25, g: 0.25, b: 0.27, a: 1}
+  lookupCellSize: 128
+  regionSize: 8000

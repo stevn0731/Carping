@@ -57,6 +57,12 @@ namespace NatureGame
         [SerializeField] float desertTemperature = 0.6f;
         [Tooltip("Desert: humidity below this")]
         [SerializeField] float desertHumidity = 0.4f;
+        [Tooltip("Humidity added near the sea, so deserts only form far inland")]
+        [SerializeField] float coastHumidity = 0.35f;
+        [Tooltip("How far inland the sea adds humidity (continentalness units above Beach Continentalness)")]
+        [SerializeField] float coastHumidityRange = 0.2f;
+        [Tooltip("Rivers and streams dry up this far before a desert starts (temperature/humidity units)")]
+        [SerializeField] float desertRiverMargin = 0.08f;
         [Tooltip("Forest: humidity above this")]
         [SerializeField] float forestHumidity = 0.55f;
         [Tooltip("Slopes steeper than this become rock (normal.y)")]
@@ -158,18 +164,39 @@ namespace NatureGame
         public float BigRiverValue(float worldX, float worldZ)
         {
             EnsureBuilt();
+            if (Dryness(worldX, worldZ, desertRiverMargin) > 0.5f) return 1f;   // dried up in the desert
             return Mathf.Abs(bigRiver.noise.Sample(worldX, worldZ) * 2f - 1f);
         }
 
         float RiverCloseness(float worldX, float worldZ)
         {
+            float wet = 1f - Dryness(worldX, worldZ, desertRiverMargin);
             return Mathf.Max(bigRiver.Closeness(worldX, worldZ, 1f),
-                stream.Closeness(worldX, worldZ, 1f));
+                stream.Closeness(worldX, worldZ, 1f)) * wet;
+        }
+
+        // Humidity, plus extra near the sea. Deserts can't form on the coast.
+        float Humidity(float worldX, float worldZ)
+        {
+            float h = humidity.Sample(worldX, worldZ);
+            float c = continentalness.Sample(worldX, worldZ);
+            float coast = 1f - Mathf.InverseLerp(beachContinentalness, beachContinentalness + coastHumidityRange, c);
+            return Mathf.Clamp01(h + coastHumidity * coast);
+        }
+
+        // 0 = not desert, 1 = desert. A positive margin makes the "desert" area a little bigger.
+        float Dryness(float worldX, float worldZ, float margin)
+        {
+            float t = temperature.Sample(worldX, worldZ);
+            float h = Humidity(worldX, worldZ);
+            return Blend(t, desertTemperature - margin, climateBlend)
+                   * (1f - Blend(h, desertHumidity + margin, climateBlend));
         }
 
         float CarveRivers(float height, float worldX, float worldZ)
         {
             float fade = 1f - Mathf.InverseLerp(riverFadeStart, riverFadeEnd, height);
+            fade *= 1f - Dryness(worldX, worldZ, desertRiverMargin);   // no rivers in or near deserts
 
             float f = Blend(ford.Sample(worldX, worldZ), fordThreshold, fordBlend);
             float bigDepth = Mathf.Lerp(bigRiver.depth, fordDepth, f);
@@ -200,7 +227,7 @@ namespace NatureGame
             if(nearWater&&height<seaLevel+beachHeight) return Biome.Beach;
             
             float t = temperature.Sample(worldX, worldZ);
-            float h = humidity.Sample(worldX, worldZ);
+            float h = Humidity(worldX, worldZ);
 
             if (t > desertTemperature && h < desertHumidity) return Biome.Desert;
             if (h > forestHumidity) return Biome.Forest;
@@ -212,12 +239,10 @@ namespace NatureGame
             EnsureBuilt();
             if (height < seaLevel) return oceanFloorColor;
 
-            float t = temperature.Sample(worldX, worldZ);
-            float h = humidity.Sample(worldX, worldZ);
+            float h = Humidity(worldX, worldZ);
 
             float forest = Blend(h, forestHumidity, climateBlend);
-            float desert = Blend(t, desertTemperature, climateBlend)
-                           * (1f - Blend(h, desertHumidity, climateBlend));
+            float desert = Dryness(worldX, worldZ, 0f);
 
             Color color = Color.Lerp(grasslandColor, forestColor, forest);
             color = Color.Lerp(color, desertColor, desert);
